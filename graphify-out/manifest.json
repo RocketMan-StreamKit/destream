@@ -1,0 +1,74 @@
+{
+  "manifest.json": {
+    "mtime": 1783881391.9863958,
+    "seen": 1788278136.1156983,
+    "ast_hash": "a273c01bc7bee329a38cb5620e8869be",
+    "semantic_hash": "a273c01bc7bee329a38cb5620e8869be"
+  },
+  "package.json": {
+    "mtime": 1783880909.9663255,
+    "seen": 1788278136.1157007,
+    "ast_hash": "4c6d6b6537f783acfeff6f14e737ad5d",
+    "semantic_hash": "4c6d6b6537f783acfeff6f14e737ad5d"
+  },
+  "scripts/build.mjs": {
+    "mtime": 1783880909.9666448,
+    "seen": 1788278136.1157024,
+    "ast_hash": "ee784290b1afba7684d1656f34a93145",
+    "semantic_hash": "ee784290b1afba7684d1656f34a93145"
+  },
+  "src/config.ts": {
+    "mtime": 1783882525.8714237,
+    "seen": 1788278136.1157036,
+    "ast_hash": "e413a11e48e556e365168afe3f7a4367",
+    "semantic_hash": "e413a11e48e556e365168afe3f7a4367"
+  },
+  "src/constants.ts": {
+    "mtime": 1783881395.1290464,
+    "seen": 1788278136.1157053,
+    "ast_hash": "85285d7b16c1215867ba27b212c99119",
+    "semantic_hash": "85285d7b16c1215867ba27b212c99119"
+  },
+  "src/dashboard-feed.ts": {
+    "mtime": 1783881400.7654238,
+    "seen": 1788278136.1157064,
+    "ast_hash": "96974b0e509b52dd7016f46c113bd716",
+    "semantic_hash": "96974b0e509b52dd7016f46c113bd716"
+  },
+  "src/index.ts": {
+    "mtime": 1783881446.5536103,
+    "seen": 1788278136.1157079,
+    "ast_hash": "862a08ebb6fe7a4cd1b87b4d9a710789",
+    "semantic_hash": "862a08ebb6fe7a4cd1b87b4d9a710789"
+  },
+  "src/params.ts": {
+    "mtime": 1783881395.7422965,
+    "seen": 1788278136.115709,
+    "ast_hash": "ba53ec2d64be53b75f2778d098f6a4cd",
+    "semantic_hash": "ba53ec2d64be53b75f2778d098f6a4cd"
+  },
+  "src/socket-client.ts": {
+    "mtime": 1783882535.4158237,
+    "seen": 1788278136.1157103,
+    "ast_hash": "951e513aabeaa495619ed3b84a7fc4bc",
+    "semantic_hash": "951e513aabeaa495619ed3b84a7fc4bc"
+  },
+  "src/status-notify.ts": {
+    "mtime": 1783882538.7685654,
+    "seen": 1788278136.1157115,
+    "ast_hash": "c1afeb3357c58fb182b0ce1def681944",
+    "semantic_hash": "c1afeb3357c58fb182b0ce1def681944"
+  },
+  "src/triggers.ts": {
+    "mtime": 1783882625.8088286,
+    "seen": 1788278136.1157131,
+    "ast_hash": "db0a3a92456be31fe4c91e6cfce582cd",
+    "semantic_hash": "db0a3a92456be31fe4c91e6cfce582cd"
+  },
+  "tsconfig.json": {
+    "mtime": 1783880909.9675674,
+    "seen": 1788278136.1157143,
+    "ast_hash": "a6747d5ed53b6169d7b1835f97397a22",
+    "semantic_hash": "a6747d5ed53b6169d7b1835f97397a22"
+  }
+}
