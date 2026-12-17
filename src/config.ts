@@ -1,6 +1,7 @@
 import { DESTREAM_OVERLAY_BASE } from './constants';
 import { DestreamSocketClient, ConnectionState } from './socket-client';
 import { notifyConnectionStatus } from './status-notify';
+import type { StatusReason } from './status-reason';
 import { mergeDestreamParams } from './params';
 
 const socketClient = new DestreamSocketClient();
@@ -16,21 +17,27 @@ const parseOverlayId = (url: string): string | null => {
   return uuidRegex.test(last) ? last : null;
 };
 
-const onConnectionState = (state: ConnectionState) => {
+/**
+ * Mirrors the socket connection state into the status bar, including the failure reason.
+ * @param state New connection state.
+ * @param reason Localized reason for errors and reconnects; cleared on `online`/`connecting` without one.
+ * @example onConnectionState('error', STATUS_REASONS.timeout);
+ */
+const onConnectionState = (state: ConnectionState, reason?: StatusReason) => {
   switch (state) {
     case 'online':
-      status.Update({ current: 'online', message: { en: 'Destream' } });
+      status.Update({ current: 'online', message: undefined });
       notifyConnectionStatus('online');
       break;
     case 'error':
-      status.Update({ current: 'error' });
+      status.Update({ current: 'error', message: reason });
       notifyConnectionStatus('error');
       break;
     case 'connecting':
-      status.Update({ current: 'connecting' });
+      status.Update({ current: 'connecting', message: undefined });
       break;
     case 'offline':
-      status.Update({ current: 'offline' });
+      status.Update({ current: 'offline', message: reason });
       notifyConnectionStatus('offline');
       break;
   }
