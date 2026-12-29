@@ -1,7 +1,7 @@
 import { DESTREAM_OVERLAY_BASE } from './constants';
 import { DestreamSocketClient, ConnectionState } from './socket-client';
 import { notifyConnectionStatus } from './status-notify';
-import type { StatusReason } from './status-reason';
+import { STATUS_REASONS, type StatusReason } from './status-reason';
 import { mergeDestreamParams } from './params';
 
 const socketClient = new DestreamSocketClient();
@@ -45,20 +45,32 @@ const onConnectionState = (state: ConnectionState, reason?: StatusReason) => {
 
 socketClient.setOnStateChange(onConnectionState);
 
+/** Whether the socket client has been started and not stopped since. */
+let socketStarted = false;
+
 export const RegenerateConfig = () => {
   api.config.getParams().then(async params => {
     const overlayUrl = (params.overlay_url as string)?.trim() || '';
-    const overlayId = (params.overlay_id as string) || '';
-    const hasValidOverlay = !!(overlayUrl && overlayId);
+    const overlayId = overlayUrl ? parseOverlayId(overlayUrl) : null;
+    const hasValidOverlay = !!overlayId;
 
-    if (overlayUrl && !overlayId) {
-      const parsedId = parseOverlayId(overlayUrl);
-      if (parsedId) {
-        await mergeDestreamParams({ overlay_id: parsedId });
-        void socketClient.start(parsedId);
+    if (overlayId) {
+      if (overlayId !== params.overlay_id) {
+        await mergeDestreamParams({ overlay_id: overlayId });
       }
-    } else if (hasValidOverlay) {
+      socketStarted = true;
       void socketClient.start(overlayId);
+    } else {
+      // Stopping a client that never started would raise a "disconnected" notification.
+      if (socketStarted) {
+        socketStarted = false;
+        socketClient.stop();
+      }
+      status.Update(
+        overlayUrl
+          ? { current: 'error', message: STATUS_REASONS.urlInvalid }
+          : { current: 'offline', message: STATUS_REASONS.notConfigured }
+      );
     }
 
     const fields: Parameters<typeof GenerateConfig>[0] = [];
@@ -128,3 +140,7 @@ events.On('destreamOpenOverlayUrl', () => {
 });
 
 RegenerateConfig();
+
+events.On('onParamsUpdated', () => {
+  RegenerateConfig();
+});

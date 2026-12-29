@@ -30,4 +30,16 @@ export const STATUS_REASONS = {
     ru: 'Соединение с Destream закрыто. Переподключение',
     uk: "З'єднання з Destream закрито. Перепідключення",
   },
+  /** Widget URL is not set. */
+  notConfigured: {
+    en: 'Not authorized. Paste the OBS widget URL in the addon settings',
+    ru: 'Не авторизован. Вставьте ссылку на OBS виджет в настройках аддона',
+    uk: 'Не авторизовано. Вставте посилання на OBS віджет у налаштуваннях аддона',
+  },
+  /** Widget URL cannot be parsed. */
+  urlInvalid: {
+    en: 'Invalid widget URL. Check it in the addon settings',
+    ru: 'Неверная ссылка на виджет. Проверьте её в настройках аддона',
+    uk: 'Невірне посилання на віджет. Перевірте його в налаштуваннях аддона',
+  },
 } satisfies Record<string, StatusReason>;
